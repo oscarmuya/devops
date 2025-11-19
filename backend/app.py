@@ -4,6 +4,7 @@ import sys
 
 from dotenv import load_dotenv
 from flask import Flask
+from flask.json import jsonify
 
 # Load environment variables from .env file
 load_dotenv()
@@ -30,6 +31,12 @@ app.config["DEBUG"] = os.environ.get("WS_DEBUG", "1") == "1"
 
 # Setup logging
 logger = setup_logging(app)
+
+
+@app.route("/health")
+def health_check():
+    """Health check endpoint."""
+    return jsonify(status="ok"), 200
 
 
 @app.route("/")
