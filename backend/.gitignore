@@ -1,0 +1,12 @@
+
+
+#env files
+.env
+.env.prod
+.env.local
+
+
+.venv
+
+.pytest*
+__pycache__
